@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical-Edge Native（日本語）</title>
+<meta name="description" content="Physical-Edge Native Architecture（PENA）：空間にすでにある多数の小さな機器で、その空間の物理を計算できるようにする研究。前提・原則・限界・現在地。">
+<meta name="pena-en-base" content="ff431db">
+<link rel="alternate" hreflang="en" href="https://physical-edge-native.github.io/">
+<link rel="alternate" hreflang="ja" href="https://physical-edge-native.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://physical-edge-native.github.io/">
+<style>
+:root{--bg:#fafaf7;--fg:#1d1d1b;--muted:#5b5b57;--line:#e2e1db;--card:#ffffff;--accent:#1f6f8b;--soft:#e9f1f4;--warn:#8a5a14;--warnbg:#fbf3e4;--ok:#256b45;--okbg:#e8f3ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#ecebe6;--muted:#a3a29c;--line:#2d2d2a;--card:#1c1c1a;--accent:#6cb6cf;--soft:#1d2a2f;--warn:#e0b46a;--warnbg:#2a2418;--ok:#7fc79d;--okbg:#18261e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1040px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+header b{letter-spacing:.02em;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:flex-end;font-size:15px}
+nav{margin-left:auto}
+.lang{white-space:nowrap;font-size:15px;padding:2px 10px;border:1px solid var(--line);border-radius:6px}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.hero{padding:56px 0 24px}
+.eyebrow{color:var(--accent);font-weight:600;letter-spacing:.04em;font-size:14px;text-transform:uppercase;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px;max-width:22ch}
+.lead{color:var(--muted);max-width:66ch;font-size:19px;margin:0}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 18px;border-radius:6px;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0 8px}
+.pair img,.wide img{width:100%;border-radius:6px;border:1px solid var(--line);display:block}
+.pair img{height:300px;object-fit:cover}
+.cap{color:var(--muted);font-size:14px;margin:6px 0 0}
+section{padding-top:8px}
+h2{font-size:28px;margin:64px 0 8px;line-height:1.25}
+h2 .num{color:var(--accent);font-size:16px;display:block;font-weight:600;letter-spacing:.05em;margin-bottom:4px}
+h3{font-size:19px;margin:28px 0 8px}
+.intro{color:var(--muted);max-width:70ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card .n{display:inline-block;min-width:26px;height:26px;border-radius:13px;background:var(--soft);color:var(--accent);font-weight:700;font-size:14px;text-align:center;line-height:26px;margin-right:8px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:16px 0}
+.cols2{columns:2;column-gap:36px}.cols2 li{break-inside:avoid}
+.flow .arrow{align-self:center;color:var(--accent);font-size:24px}
+.flow .card h3{font-size:16px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.question{background:var(--soft);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:16px 0;font-size:18px}
+ol.clean,ul.clean{padding-left:22px;margin:8px 0}
+ol.clean li,ul.clean li{margin:6px 0}
+.limit{border-left:4px solid var(--warn);background:var(--warnbg)}
+.limit h3{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin:12px 0}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:14px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.tag.hw{background:var(--okbg);color:var(--ok)}
+.tag.sim{background:var(--soft);color:var(--accent)}
+.tag.next{background:var(--warnbg);color:var(--warn)}
+.tablewrap{overflow-x:auto}
+.timeline{list-style:none;padding:0;margin:12px 0;border-left:2px solid var(--line)}
+.timeline li{position:relative;padding:4px 0 14px 22px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:11px;width:12px;height:12px;border-radius:6px;background:var(--accent)}
+.timeline li.future::before{background:var(--bg);border:2px solid var(--accent);width:8px;height:8px}
+.timeline b{display:inline-block;min-width:92px}
+svg.diagram{width:100%;height:auto;display:block}
+.diagram .region{fill:var(--soft);stroke:var(--line)}
+.diagram .dev{fill:#1baf7a}
+.diagram .devt{fill:#fff;font-size:13px;font-weight:600}
+.diagram .sensor{fill:#2a78d6}
+.diagram .link{stroke:#eb6834;stroke-width:3}
+.diagram .lab{fill:var(--fg);font-size:14px}
+.diagram .muted{fill:var(--muted);font-size:13px}
+.diagram .pc{fill:none;stroke:var(--muted);stroke-dasharray:6 5}
+footer{border-top:1px solid var(--line);margin-top:72px;padding-top:20px;padding-bottom:40px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.cols2{columns:1}.pair,.grid,.grid.three{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><header>
+  <b>Physical-Edge Native</b>
+  <nav>
+    <a href="#idea">考え方</a><a href="#assumptions">前提</a><a href="#computable">計算できる</a>
+    <a href="#principles">原則</a><a href="#limits">限界</a><a href="#stage">現在地</a>
+    <a href="#related">関連</a><a href="https://github.com/physical-edge-native">GitHub</a>
+  </nav>
+  <a class="lang" href="../" hreflang="en" lang="en">English</a>
+</header></div>
+<main>
+  <section class="hero">
+    <p class="eyebrow">Physical-Edge Native Architecture (PENA)</p>
+    <h1>空間にすでにある、たくさんの小さな機器で、その空間の物理を計算できるようにする。</h1>
+    <p class="lead">センサーやマイコンは、建物・機械・ロボットの中に広がりつつあります。PENA は、安価で、種類がばらばらで、持ち主もそれぞれ違うこうした機器が、<em>隣どうしだけ</em>でやりとりしながら、共有する空間の物理を測り、シミュレーションし、予測するにはどうすればよいかを研究しています。全体を見渡す推論は、これまでどおり大きな中央のモデルが受け持ちます。</p>
+    <div class="btns">
+      <a class="btn primary" href="#stage">今動いているもの</a>
+      <a class="btn" href="https://physical-edge-native.github.io/dyne/">Dyne のドキュメント（英語）</a>
+      <a class="btn" href="https://github.com/physical-edge-native/dyne">GitHub のソースコード</a>
+      <a class="btn" href="https://github.com/orgs/physical-edge-native/discussions">質問・アイデア</a>
+    </div>
+    <div class="pair">
+      <div><img src="../img/real.jpg" alt="4.0 m × 2.6 m の部屋。壁沿いの箱の上に小さな機器が6台置かれている"><p class="cap">実際の 4.0 m × 2.6 m の部屋と6台の機器。それぞれ首振りサーボに距離センサーを載せている（実機での実行、2026-11-21）。</p></div>
+      <div><img src="../img/twin.jpg" alt="6台の機器が計算した部屋の形を、3D のダッシュボードで表示したもの"><p class="cap">6台の機器が、それぞれ自分の区画を計算して、一緒に求めた部屋の形。床の色はダミーの温度場で、測った値ではありません。</p></div>
+    </div>
+  </section>
+
+  <section id="idea">
+    <h2><span class="num">1 · 考え方</span>空間の物理を、そこにある機器で分けて計算する</h2>
+    <p class="intro">空間をいくつかの区画に分けます。区画に置かれた機器が、その区画を測り、その区画の物理を計算します。隣り合う機器は、共有する境目（界面）の値だけを、1ステップに1回やりとりします。全体として、空間まるごとの1つのシミュレーション
+    ――サーバーではなく機器の上にあるデジタルツイン――になります。</p>
+    <svg class="diagram" viewBox="0 0 1000 330" role="img" aria-label="3×2 に並んだ6つの区画。それぞれに機器とセンサーがある。隣り合う機器の間に矢印。外にある PC は設定・監視・書き出しを行う">
+      <g>
+        <rect class="region" x="10" y="10" width="200" height="140" rx="8"/><rect class="region" x="220" y="10" width="200" height="140" rx="8"/><rect class="region" x="430" y="10" width="200" height="140" rx="8"/>
+        <rect class="region" x="10" y="160" width="200" height="140" rx="8"/><rect class="region" x="220" y="160" width="200" height="140" rx="8"/><rect class="region" x="430" y="160" width="200" height="140" rx="8"/>
+      </g>
+      <g>
+        <line class="link" x1="160" y1="80" x2="270" y2="80"/><line class="link" x1="370" y1="80" x2="480" y2="80"/>
+        <line class="link" x1="160" y1="230" x2="270" y2="230"/><line class="link" x1="370" y1="230" x2="480" y2="230"/>
+        <line class="link" x1="110" y1="100" x2="110" y2="210"/><line class="link" x1="320" y1="100" x2="320" y2="210"/><line class="link" x1="530" y1="100" x2="530" y2="210"/>
+      </g>
+      <g>
+        <rect class="dev" x="60" y="60" width="100" height="40" rx="5"/><text class="devt" x="110" y="85" text-anchor="middle">機器</text>
+        <rect class="dev" x="270" y="60" width="100" height="40" rx="5"/><text class="devt" x="320" y="85" text-anchor="middle">機器</text>
+        <rect class="dev" x="480" y="60" width="100" height="40" rx="5"/><text class="devt" x="530" y="85" text-anchor="middle">機器</text>
+        <rect class="dev" x="60" y="210" width="100" height="40" rx="5"/><text class="devt" x="110" y="235" text-anchor="middle">機器</text>
+        <rect class="dev" x="270" y="210" width="100" height="40" rx="5"/><text class="devt" x="320" y="235" text-anchor="middle">機器</text>
+        <rect class="dev" x="480" y="210" width="100" height="40" rx="5"/><text class="devt" x="530" y="235" text-anchor="middle">機器</text>
+        <circle class="sensor" cx="185" cy="32" r="8"/><circle class="sensor" cx="395" cy="32" r="8"/><circle class="sensor" cx="605" cy="32" r="8"/>
+        <circle class="sensor" cx="185" cy="182" r="8"/><circle class="sensor" cx="395" cy="182" r="8"/><circle class="sensor" cx="605" cy="182" r="8"/>
+      </g>
+      <g>
+        <rect x="670" y="22" width="22" height="18" rx="3" class="dev"/><text class="lab" x="704" y="37">小さな機器が自分の区画を計算する</text>
+        <circle class="sensor" cx="681" cy="72" r="8"/><text class="lab" x="704" y="77">センサーの値はその場で計算に入る</text>
+        <line class="link" x1="670" y1="112" x2="692" y2="112"/><text class="lab" x="704" y="117">隣どうしで界面の値だけを交換する</text>
+        <rect class="pc" x="670" y="170" width="310" height="120" rx="8"/>
+        <text class="lab" x="690" y="200" font-weight="600">PC（なくてもよい。計算の外側）</text>
+        <text class="muted" x="690" y="225">設定・監視・書き出し（USD、VTK、</text>
+        <text class="muted" x="690" y="245">OpenFOAM）。予測を計算するときだけ</text>
+        <text class="muted" x="690" y="265">加わり、終われば抜ける</text>
+      </g>
+    </svg>
+  </section>
+
+  <section id="assumptions">
+    <h2><span class="num">2 · なぜ</span>背景にある仮説</h2>
+    <p class="intro">このアーキテクチャは、次のことが成り立つ未来に向けた提案です。どれにも疑問を向けられるよう、はっきり書いておきます。</p>
+    <div class="card"><h3 style="color:var(--accent);letter-spacing:.04em;font-size:16px">世界についての前提</h3>
+        <ol class="clean cols2">
+          <li><b>持ち主の違う機器が、同じ空間にある。</b>空調メーカーのセンサー、照明のシステム、住む人自身の機器が同じ部屋に並びます。誰か1人が全員の生のデータを集めることはできません。そこで、すべてのデータが1か所の中央に集まることを前提にしません。</li>
+          <li><b>小さなコンピューターが十分に安くなり</b>、電池や環境発電で、空間のあちこちに置けるようになる。</li>
+          <li><b>知りたい場の多くは、隣り合う点どうしのつながりで決まる</b>（熱、空気の質、ゆっくりした空気の流れ、波）。</li>
+          <li><b>無線でデータを送るほうが、その場で計算するより費用（電力・時間）がかかりやすい。</b></li>
+          <li><b>全体を見渡す推論は、大きな中央のモデルに残る。</b>中央はなくなりません。</li>
+        </ol></div>
+    <div class="flow">
+      <div class="card"><h3>そこから予想されること</h3>
+        <p>機器どうしが空間の物理を分け合い、それぞれが自分の区画を計算し、隣とだけやりとりするようになる。</p></div>
+      <div class="arrow">→</div>
+      <div class="card"><h3>そのために必要なこと</h3>
+        <p>メーカーの違う従来の数値計算の部品と小さな学習済みモデルを、機器をまたいでつなぎ、動いている途中で機器が加わったり抜けたりしても、つないだ計算が安定していて（発散せず）、誤差が分かっている範囲に収まっていること。</p></div>
+    </div>
+    <div class="question"><b>研究の問い：</b>それを、実際の多数の機器の上で保証でき、しかも確かめられるか。</div>
+  </section>
+
+  <section id="computable">
+    <h2><span class="num">3 · 定義</span>ここでいう「計算できる」とは</h2>
+    <p class="intro">計算は、それが表す空間と同じ形をしています。次の節の原則から、4つの性質が導かれます。</p>
+    <div class="grid">
+      <div class="card"><h3><span class="n">1</span>空間と同じ形</h3><p>空間は区画に分かれ、それぞれが自分の小さな計算部品（従来型または学習型）を持ちます。区画どうしは、共有する境目の値だけを交換します。</p></div>
+      <div class="card"><h3><span class="n">2</span>どこでも動く</h3><p>同じ区画の計算部品が、その区画の中に置いた小さな機器でも PC でも動き、結果はまったく同じです。</p></div>
+      <div class="card"><h3><span class="n">3</span>確かめられる</h3><p>多くの区画に分けて求めた解は、1台で求めた解とビット単位で一致します（ビット一致）。種類の違う計算部品を混ぜたときも、境目での安定の条件を確かめられます。</p></div>
+      <div class="card"><h3><span class="n">4</span>動かしたまま組み替えられる</h3><p>計算を止めずに、区画を加えたり、外したり、大きさを変えたりできます。</p></div>
+    </div>
+  </section>
+
+  <section id="principles">
+    <h2><span class="num">4 · 原則</span>アーキテクチャの組み立て方</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="n">1</span>計算は、物理がある場所に置く</h3><p>ある区画を測る機器が、その区画を計算します。機器は隣とだけやりとりします。</p></div>
+      <div class="card"><h3><span class="n">2</span>部品どうしは、境目での約束だけでつながる</h3><p>メーカー・持ち主・種類の違う部品（従来の数値計算、学習済みモデル、将来は物理的な装置や量子の装置も）は、共有する境目で取り決めたことだけでつながります。取り決めるのは、何を交換するか、安定の条件、誤差の上限、そしてそれをどう確かめるかです。部品は互いに隔てられています。ほかの人の機器の上で動く部品は、約束の外には何も触れられません（Dyne では計算部品を WebAssembly として動かします。WebAssembly は自分のメモリーの外に触れず、許されていないものを呼び出せません）。</p></div>
+      <div class="card"><h3><span class="n">3</span>約束が守られていることを確かめられる</h3><p>部品がデジタルで、毎回同じ結果を出す（決定的な）場合は、ビット単位の一致で確かめます。そうでない場合は、誤差の上限で確かめます。</p></div>
+      <div class="card"><h3><span class="n">4</span>中央はなくならない</h3><p>センサーの生のデータは中央に送りません。ふだん送るのは状態の要約です。実時間より速い予測が要るときは、機器がすでに測定値に合わせた状態を、ビットを変えずに渡します。中央のコンピューターは一時的に加わって同じ計算部品で先を計算し、また抜けます。</p></div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2><span class="num">5 · 限界</span>はじめに述べておく限界</h2>
+    <div class="grid">
+      <div class="card limit"><h3>ネットワークで決まる速さの上限</h3><p>隣とだけやりとりするので、情報は1回の交換で1区画しか進みません。場を実時間で追うには、区画の大きさ ÷ 交換の遅れ が、物理が伝わる速さより大きくなければなりません。ネットワークについての CFL 条件のようなものです。今の無線の遅れでは、音のような速い現象を実時間で追うことはできず、残るのはゆっくり変わる場（室内の熱、CO2、湿度）です。ゆっくり変わる場は、多くの場合1台でも計算できます。たくさんの機器を使う意味は、計算の力ではなく、場の中に散らばって測れることにあります。</p></div>
+      <div class="card limit"><h3>メッセージが失われてもビット一致。その代わり遅れる</h3><p>機器は届かなかったメッセージを待つので、結果は1台で求めた解と同じに保たれます。つまり、失われたメッセージは遅れに変わります。実機で、受け取ったメッセージの 30 % をわざと捨てても結果はビット一致のままで、かかる時間はおよそ2倍になりました。</p></div>
+      <div class="card limit"><h3>今は、正直な機器だけ</h3><p>今の保証は、すべての機器が正直で、起きるのは故障だけ（メッセージの喪失、遅れ、機器が抜けること）だと仮定しています。持ち主の違う機器どうしの信頼――認証、ありえない境目の値をはねること、悪意のある機器への耐性――は、これからの課題です。</p></div>
+      <div class="card limit"><h3>優れているとは主張しない</h3><p>中央に集める方式や GPU を使う方式より優れているとは主張しません。これは、エッジコンピューティングが物理的な空間に織り込まれる時代に向けた、土台づくりです。</p></div>
+    </div>
+  </section>
+
+  <section id="stage">
+    <h2><span class="num">6 · 現在地</span>研究用の試作。部屋の大きさで初めて実機を動かした</h2>
+    <p class="intro">2026-11-21 時点の状況です。それぞれ、どこで示したかを印で表します。<span class="tag hw">実機</span>は ESP32 の機器の上、<span class="tag sim">シミュレーター</span> は決定的なシミュレーターの中（実機がなくても誰でも再実行できます）、<span class="tag next">次</span> は進めている作業です。</p>
+    <div class="tablewrap"><table>
+      <tr><th>内容</th><th>結果</th><th>示した場所</th></tr>
+      <tr><td>2次元の波動方程式を 4・8・16 台の機器に分けて計算</td><td>すべての機器の担当部分が、1台で求めた解とビット単位で一致（81 × 81 の格子、400 ステップ）。メッセージの 30 % を捨てても同じ</td><td><span class="tag hw">実機</span></td></tr>
+      <tr><td>首振りサーボ付き距離センサーを持つ6台の機器で、部屋の形を計算</td><td>壁の位置の誤差は平均 49 mm（まだ較正なし。同じ配置のシミュレーターでは 7.7 mm）。見える面の 83 % を復元</td><td><span class="tag hw">実機</span></td></tr>
+      <tr><td>機器が抜けて、また戻る</td><td>隣の機器は約 10 秒で無音に気づいて待機する。電源が戻ると約 40 秒で再接続するが、まだ計算には戻らない（<a href="https://github.com/physical-edge-native/dyne/issues/131">dyne#131</a>）</td><td><span class="tag hw">実機</span></td></tr>
+      <tr><td>1枚の基板に載せた7個の加速度・ジャイロのモジュールを記録し、PC で解析</td><td>平均をとると、ジャイロの雑音が独立なセンサーで期待どおり（√7 ≈ 2.65）に減る。挿し直した1個を除けば、加速度の水平の軸も同様。機器の上での統合はまだ（<a href="https://physical-edge-native.github.io/dyne/results/imu-2026-11-21/">報告（英語）</a>）</td><td><span class="tag hw">実機</span></td></tr>
+      <tr><td>ツイン → ロボットのシミュレーター</td><td>機器で計算した部屋を USD で書き出し、Isaac Sim の中で Unitree Go2 が学習済みの方策で歩く</td><td><span class="tag hw">実機</span> + Isaac Sim</td></tr>
+      <tr><td>ツイン → 流体計算（CFD）</td><td>同じ部屋が OpenFOAM のメッシュ（912 セル）になり、<code>scalarTransportFoam</code> が動く（初めの温度はダミーの値）</td><td><span class="tag hw">実機</span> + OpenFOAM</td></tr>
+      <tr><td>動いたままの機器の交換と参加。従来型と学習型の計算部品の混在</td><td>メッセージの喪失・遅れ・一時停止・ネットワークの分断があっても、1台で求めた解とビット一致</td><td><span class="tag sim">シミュレーター</span></td></tr>
+      <tr><td>安定性の保証</td><td>証明済み：熱方程式の計算法とセンサーによるナッジングは、述べた条件のもとで最大の数値計算の誤差を増やさない。波動方程式の計算法は、無限に広い一様な格子でクーラン数 ≤ 1/√2 のとき安定（有限の格子では数値的に確認：値を固定した壁で 0.70765）。理想化のもとで導出：従来型と学習型を混ぜたときの上限。未解決：混ぜたときの予測を、シミュレーターと実機で確かめること</td><td><span class="tag sim">理論 + シミュレーター</span></td></tr>
+      <tr><td>どの部屋のツインの中でもロボットを訓練すること。家具が動くのに追従するツイン。予測をビットを変えずに中央のコンピューターに渡すこと</td><td>未踏の最終報告に向けて進めている</td><td><span class="tag next">次</span></td></tr>
+    </table></div>
+    <h3>これまでの歩み</h3>
+    <ul class="timeline">
+      <li><b>2026-07</b> IPA 未踏 IT 人材発掘・育成事業で、アーキテクチャと目標を発表。</li>
+      <li><b>2026-08</b> Wi-Fi でつないだ2台の ESP32 が、1台で求めた解とビット単位で一致。決定的なシミュレーターでは 16 台。</li>
+      <li><b>2026-09〜11</b> 従来型と学習型の計算部品をつないだときの安定性の理論。観測していない側の境界条件。多数の機器のための時刻合わせと無線でのソフトウェア更新。</li>
+      <li><b>2026-11-15</b> Dyne をオープンソースとして公開（MIT OR Apache-2.0）。Linux・macOS・Windows で CI。</li>
+      <li><b>2026-11-21</b> 部屋の大きさで初めて実機を動かした。6台の機器が実際の 4.0 m × 2.6 m の部屋の形を一緒に計算し、USD（Isaac Sim の中でロボットが歩く）と OpenFOAM のメッシュとして書き出した。これとは別に、16 台の機器が2次元の波動方程式を解き、それぞれの機器の担当部分が1台で求めた解とビット単位で一致した。</li>
+      <li class="future"><b>次</b> 変化に追従する家の部屋のツイン。ツインの中でのロボットの学習。</li>
+      <li class="future"><b>2027-05 以降</b> Dyne を Journal of Open Source Software（JOSS）に投稿。</li>
+    </ul>
+    <div class="wide"><img src="../img/go2.jpg" alt="機器から書き出した部屋の中を、Isaac Sim で四足歩行ロボットが歩いている"><p class="cap">6台の機器が計算した部屋を USD で書き出し、Isaac Sim の中で Unitree Go2 が歩いている（学習済みの歩行の方策。推論のみ）。</p></div>
+  </section>
+
+  <section id="projects">
+    <h2><span class="num">7 · リポジトリ</span>ソフトウェア</h2>
+    <div class="tablewrap"><table>
+      <tr><th>リポジトリ</th><th>答える問い</th><th>状態</th></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/dyne">dyne</a> · <a href="https://physical-edge-native.github.io/dyne/">ドキュメント</a></td><td>物理モデルを多数の小さな機器に分け、メッセージの喪失・遅れ・参加・離脱があっても1台のコンピューターとビット一致を保ち、その場のセンサーの値を取り込めるか。</td><td>研究用の試作、v0.1.0（DOI <a href="https://doi.org/10.5281/zenodo.24241009">10.5281/zenodo.24241009</a>）</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/erg">erg</a></td><td>カメラを使わない同じ安価な四足ロボットで、脚ごとに分けた制御（隣とだけ交換）は、1つの中央の方策とどう違うか。</td><td>初期：設計の記録（範囲、ロボットと比較、予想される違い、部品表、最初の脚のフレーム、歩行の目標）、印刷したフレームに沿った MuJoCo のモデルと 10 秒の起立テスト、歩行の指令つきの脚ごとの環境、脚1本分のフレームのスクリプトと部品表、ビット一致の確認つきの Dyne のサブモジュール、CI。訓練と実機はまだ</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/gauss">gauss</a></td><td>同じ比較を、制御のアーキテクチャの問いとして、シミュレーションの中で、大きさと種類の違うロボット（小型と産業用の四足、アーム、ヒューマノイド）にわたって行う（<a href="https://github.com/physical-edge-native/pena-meta/blob/main/decisions/2026-11-27-robot-repository-roles.md">決定（英語）</a>）</td><td>始めたところ：README のみ</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/poise">poise</a></td><td>柔らかいロボットの体を、制御のための計算の一部として使えるか（物理リザバー計算）。</td><td>始めたところ：README のみ。2027年2月までは調査と設計のみ</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/barye">barye</a></td><td>（2026-11-16 に dyne に統合）</td><td>アーカイブ済み</td></tr>
+    </table></div>
+  </section>
+
+  <section id="related">
+    <h2><span class="num">8 · 関連する方法</span>すでにあるもの、ここで加えるもの</h2>
+    <div class="grid">
+      <div class="card"><h3>アモルファス計算・空間計算・集約計算</h3><p>（例：field calculus）空間に置かれ、近くとやりとりする多数の機器をプログラムします。主な対象は協調（勾配、合意、経路づけ）で、自己安定化の保証があります。物理の計算部品の数値的な正確さと安定性は、主な関心ではありません。</p></div>
+      <div class="card"><h3>物理的な場の分散推定</h3><p>（例：偏微分方程式に従う場のための分散カルマンフィルター）区画ごとに分ける構造は同じです。ただし主に理論とシミュレーションで研究されていて、多数の実機の上ではあまり扱われていません。</p></div>
+      <div class="card"><h3>流体計算や数値計算ライブラリーの領域分割</h3><p>（例：OpenFOAM、PETSc）同じように領域を分けますが、クラスター上の密に結びついた1つの計算としてです。区画を空間の中の機器に置くことや、動かしたまま組み替えることは、その範囲の外です。Dyne はこうした道具と競うのではなく、状態をこうした道具<em>へ</em>書き出します。</p></div>
+      <div class="card"><h3>ロボットのシミュレーター</h3><p>（例：Isaac Lab、MuJoCo）剛体、接触、ロボット、描画が中心で、場の物理はおおむね範囲の外です。Dyne は、実際の部屋の形をそれらに渡します。</p></div>
+      <div class="card"><h3>物理リザバー計算</h3><p>物理的な媒体そのものに、ある課題のための計算をさせます。答える問いが違います。空間の状態のモデル――中身を調べ、確かめ、「もし〜なら」の予測に使えるもの――は作りません。</p></div>
+      <div class="card"><h3>このプロジェクトが研究すること</h3><p>個々の要素には、どれも先行研究があります。PENA が研究するのは、それらを数値的な保証つきで、多数の実機の上で組み合わせることです。</p></div>
+    </div>
+  </section>
+  <p class="cap" id="ja-base">この日本語版は英語版（<a href="../">physical-edge-native.github.io</a>、2026-11-29、commit ff431db）に基づきます。内容が異なる場合は英語版が正しい内容です。翻訳は AI アシスタントが作成しました。</p>
+</main>
+<footer>Physical-Edge Native · IPA 未踏 IT 人材発掘・育成事業（2026年度）の支援を受けています · サイトの内容は MIT OR Apache-2.0 · コードは各リポジトリのライセンス · Dyne の引用は DOI <a href="https://doi.org/10.5281/zenodo.24241009">10.5281/zenodo.24241009</a></footer>
+</body>
+</html>
