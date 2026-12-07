@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Physical-Edge Native（日本語）</title>
 <meta name="description" content="Physical-Edge Native Architecture（PENA）：空間にすでにある多数の小さな機器で、その空間の物理を計算できるようにする研究。前提・原則・限界・現在地。">
-<meta name="pena-en-base" content="ff431db">
+<meta name="pena-en-base" content="360d5a4">
 <link rel="alternate" hreflang="en" href="https://physical-edge-native.github.io/">
 <link rel="alternate" hreflang="ja" href="https://physical-edge-native.github.io/ja/">
 <link rel="alternate" hreflang="x-default" href="https://physical-edge-native.github.io/">
@@ -228,10 +228,14 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:20px;padding
     <h2><span class="num">7 · リポジトリ</span>ソフトウェア</h2>
     <div class="tablewrap"><table>
       <tr><th>リポジトリ</th><th>答える問い</th><th>状態</th></tr>
-      <tr><td><a href="https://github.com/physical-edge-native/dyne">dyne</a> · <a href="https://physical-edge-native.github.io/dyne/">ドキュメント</a></td><td>物理モデルを多数の小さな機器に分け、メッセージの喪失・遅れ・参加・離脱があっても1台のコンピューターとビット一致を保ち、その場のセンサーの値を取り込めるか。</td><td>研究用の試作、v0.1.0（DOI <a href="https://doi.org/10.5281/zenodo.24241009">10.5281/zenodo.24241009</a>）</td></tr>
-      <tr><td><a href="https://github.com/physical-edge-native/erg">erg</a></td><td>カメラを使わない同じ安価な四足ロボットで、脚ごとに分けた制御（隣とだけ交換）は、1つの中央の方策とどう違うか。</td><td>初期：設計の記録（範囲、ロボットと比較、予想される違い、部品表、最初の脚のフレーム、歩行の目標）、印刷したフレームに沿った MuJoCo のモデルと 10 秒の起立テスト、歩行の指令つきの脚ごとの環境、脚1本分のフレームのスクリプトと部品表、ビット一致の確認つきの Dyne のサブモジュール、CI。訓練と実機はまだ</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/dyne">dyne</a> · <a href="https://physical-edge-native.github.io/dyne/">ドキュメント</a></td><td>物理モデルを多数の小さな機器に分け、メッセージの喪失・遅れ・参加・離脱があっても1台のコンピューターとビット一致を保ち、その場のセンサーの値を取り込めるか。</td><td>研究用の試作、v0.2.0（DOI <a href="https://doi.org/10.5281/zenodo.24241009">10.5281/zenodo.24241009</a>）</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/erg">erg</a></td><td>趣味用のサーボとマイコンで作った、カメラを使わない同じ小型の四足ロボットで、脚ごとに分けた制御（隣とだけ交換）は、1つの中央の方策とどう違うか。</td><td>初期：設計の記録（範囲、ロボットと比較、予想される違い、部品表、最初の脚のフレーム、歩行の目標）、印刷したフレームに沿った MuJoCo のモデルと 10 秒の起立テスト、歩行の指令つきの脚ごとの環境、脚1本分のフレームのスクリプトと部品表、ビット一致の確認つきの Dyne のサブモジュール、CI。訓練と実機はまだ</td></tr>
       <tr><td><a href="https://github.com/physical-edge-native/gauss">gauss</a></td><td>同じ比較を、制御のアーキテクチャの問いとして、シミュレーションの中で、大きさと種類の違うロボット（小型と産業用の四足、アーム、ヒューマノイド）にわたって行う（<a href="https://github.com/physical-edge-native/pena-meta/blob/main/decisions/2026-11-27-robot-repository-roles.md">決定（英語）</a>）</td><td>始めたところ：README のみ</td></tr>
       <tr><td><a href="https://github.com/physical-edge-native/poise">poise</a></td><td>柔らかいロボットの体を、制御のための計算の一部として使えるか（物理リザバー計算）。</td><td>始めたところ：README のみ。2027年2月までは調査と設計のみ</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/gal">gal</a></td><td>あるロボット制御の課題で、モデルの構成ごとに何が得られ、何を失うかを、測定と理論の両方で調べる（<a href="https://github.com/physical-edge-native/pena-meta/blob/main/decisions/2026-12-01-gal-architecture-evaluation.md">決定（英語）</a>、<a href="https://github.com/physical-edge-native/pena-meta/blob/main/decisions/2026-12-02-evaluation-repositories-and-erg-comparison.md">範囲の絞り込み（英語）</a>）</td><td>始めたところ（2026-12-01 作成）：2027年2月までは調査のノートと設計</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/dyne-ros">dyne-ros</a></td><td>Dyne のツインと機器を、ROS 2 から見て設定できるようにする（<a href="https://github.com/physical-edge-native/pena-meta/blob/main/decisions/2026-12-01-ecosystem-extensions.md">決定（英語）</a>）</td><td>始めたところ（2026-12-01 作成）。2027-02-21 までには必須ではない</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/stokes">stokes</a></td><td>空間に散らばったセンサーから物理的な場を予測するとき、モデルの構成（1つの全体のモデル、小さな全体のモデルの有無を変えた局所のモデルの群れ、その場の従来型の数値計算）ごとに何が得られ、何を失うか（<a href="https://github.com/physical-edge-native/pena-meta/blob/main/decisions/2026-12-02-evaluation-repositories-and-erg-comparison.md">決定（英語）</a>）</td><td>始めたところ（2026-12-02 作成）：2027年2月までは調査と設計</td></tr>
+      <tr><td><a href="https://github.com/physical-edge-native/phot">phot</a></td><td>空間の状態が必要な課題で、その状態をロボットの上で計算する場合、空間の機器で計算する場合、両方で計算する場合に、ロボットはどれだけの知覚の計算を載せる必要があるか（<a href="https://github.com/physical-edge-native/pena-meta/blob/main/decisions/2026-12-02-evaluation-repositories-and-erg-comparison.md">決定（英語）</a>）</td><td>始めたところ（2026-12-02 作成）：2027年2月までは調査と設計</td></tr>
       <tr><td><a href="https://github.com/physical-edge-native/barye">barye</a></td><td>（2026-11-16 に dyne に統合）</td><td>アーカイブ済み</td></tr>
     </table></div>
   </section>
@@ -247,7 +251,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:20px;padding
       <div class="card"><h3>このプロジェクトが研究すること</h3><p>個々の要素には、どれも先行研究があります。PENA が研究するのは、それらを数値的な保証つきで、多数の実機の上で組み合わせることです。</p></div>
     </div>
   </section>
-  <p class="cap" id="ja-base">この日本語版は英語版（<a href="../">physical-edge-native.github.io</a>、2026-11-29、commit ff431db）に基づきます。内容が異なる場合は英語版が正しい内容です。翻訳は AI アシスタントが作成しました。</p>
+  <p class="cap" id="ja-base">この日本語版は英語版（<a href="../">physical-edge-native.github.io</a>、2026-12-07、commit 360d5a4）に基づきます。内容が異なる場合は英語版が正しい内容です。翻訳は AI アシスタントが作成しました。</p>
 </main>
 <footer>Physical-Edge Native · IPA 未踏 IT 人材発掘・育成事業（2026年度）の支援を受けています · サイトの内容は MIT OR Apache-2.0 · コードは各リポジトリのライセンス · Dyne の引用は DOI <a href="https://doi.org/10.5281/zenodo.24241009">10.5281/zenodo.24241009</a></footer>
 </body>
