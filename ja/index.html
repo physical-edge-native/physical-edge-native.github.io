@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PENA – Physical-Edge Native Architecture：物理空間のためのエッジコンピューティング</title>
 <meta name="description" content="Physical-Edge Native Architecture（PENA）：空間にすでにある多数の小さな機器で、その空間を計算できるようにする。原則・限界・現状。">
-<meta name="pena-en-base" content="4977084">
+<meta name="pena-en-base" content="1572777">
 <link rel="canonical" href="https://physical-edge-native.github.io/ja/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://physical-edge-native.github.io/ja/">
@@ -182,7 +182,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:20px;padding
     <p class="intro">計算は、それが表す空間と同じ形をしています。次の節の原則から、4つの性質が導かれます。</p>
     <div class="grid">
       <div class="card"><h3><span class="n">1</span>空間と同じ形</h3><p>空間は区画に分かれ、それぞれが自分の小さな計算部品（従来型または学習型）を持ちます。区画どうしは、共有する境目の値だけを交換します。</p></div>
-      <div class="card"><h3><span class="n">2</span>どこでも動く</h3><p>同じ区画の計算部品が、その区画の中に置いた小さな機器でも PC でも動き、結果はまったく同じです。</p></div>
+      <div class="card"><h3><span class="n">2</span>どこでも動く</h3><p>同じ区画の計算部品が、その区画の中に置いた小さな機器でも PC でも動き、結果はまったく同じです（熱と波動の計算部品で確認済み。学習済みモデルは確認中）。</p></div>
       <div class="card"><h3><span class="n">3</span>確かめられる</h3><p>多くの区画に分けて求めた解は、1台で求めた解とビット単位で一致します（ビット一致）。種類の違う計算部品を混ぜたときも、境目での安定の条件を確かめられます。</p></div>
       <div class="card"><h3><span class="n">4</span>動かしたまま組み替えられる</h3><p>計算を止めずに、区画を加えたり、外したり、大きさを変えたりできます。</p></div>
     </div>
@@ -194,7 +194,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:20px;padding
       <div class="card"><h3><span class="n">1</span>計算は、物理がある場所に置く</h3><p>ある区画を測る機器が、その区画を計算します。機器は隣とだけやりとりします。</p></div>
       <div class="card"><h3><span class="n">2</span>部品どうしは、境目での約束だけでつながる</h3><p>メーカー・持ち主・種類の違う部品（従来の数値計算、学習済みモデル、将来は物理的な装置や量子の装置も）は、共有する境目で取り決めたことだけでつながります。取り決めるのは、何を交換するか、安定の条件、誤差の上限、そしてそれをどう確かめるかです。部品は互いに隔てられています。ほかの人の機器の上で動く部品は、約束の外には何も触れられません（Dyne では計算部品を WebAssembly として動かします。WebAssembly は自分のメモリーの外に触れず、許されていないものを呼び出せません）。</p></div>
       <div class="card"><h3><span class="n">3</span>約束が守られていることを確かめられる</h3><p>部品がデジタルで、毎回同じ結果を出す（決定的な）場合は、ビット単位の一致で確かめます。そうでない場合は、誤差の上限で確かめます。</p></div>
-      <div class="card"><h3><span class="n">4</span>中央はなくならない</h3><p>センサーの生のデータは中央に送りません。ふだん送るのは状態の要約です。実時間より速い予測が要るときは、機器がすでに測定値に合わせた状態を、ビットを変えずに渡します。中央のコンピューターは一時的に加わって同じ計算部品で先を計算し、また抜けます。</p></div>
+      <div class="card"><h3><span class="n">4</span>中央はなくならない</h3><p>設計上、センサーの生のデータを中央に送る必要はありません。ただし今の実験では、記録と確認のために PC に送っています。ふだん送るのは状態の要約です。実時間より速い予測が要るときは、機器がすでに測定値に合わせた状態を、ビットを変えずに渡します。中央のコンピューターは一時的に加わって同じ計算部品で先を計算し、また抜けます。</p></div>
     </div>
   </section>
 
@@ -219,7 +219,8 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:20px;padding
       <tr><td>1枚の基板に載せた7個の加速度・ジャイロのモジュールを記録し、PC で解析</td><td>平均をとると、ジャイロの雑音が独立なセンサーで期待どおり（√7 ≈ 2.65）に減る。挿し直した1個を除けば、加速度の水平の軸も同様。機器の上での統合はまだ（<a href="https://physical-edge-native.github.io/dyne/results/imu-2026-11-21/">報告（英語）</a>）</td><td><span class="tag hw">実機</span></td></tr>
       <tr><td>ツイン → ロボットのシミュレーター</td><td>機器で計算した部屋を USD で書き出し、Isaac Sim の中で Unitree Go2 が学習済みの方策で歩く</td><td><span class="tag hw">実機</span> + Isaac Sim</td></tr>
       <tr><td>ツイン → 流体計算（CFD）</td><td>同じ部屋が OpenFOAM のメッシュ（912 セル）になり、<code>scalarTransportFoam</code> が動く（初めの温度はダミーの値）</td><td><span class="tag hw">実機</span> + OpenFOAM</td></tr>
-      <tr><td>動いたままの機器の交換と参加。従来型と学習型の計算部品の混在</td><td>メッセージの喪失・遅れ・一時停止・ネットワークの分断があっても、1台で求めた解とビット一致</td><td><span class="tag sim">シミュレーター</span></td></tr>
+      <tr><td>動いたままの機器の交換と参加</td><td>メッセージの喪失・遅れ・一時停止・ネットワークの分断があっても、1台で求めた解とビット一致</td><td><span class="tag sim">シミュレーター</span></td></tr>
+      <tr><td>従来型と学習型の計算部品の混在</td><td>誤差は証明済みの上限の内（シミュレーター、理想化のもと）</td><td><span class="tag sim">シミュレーター</span></td></tr>
       <tr><td>安定性の保証</td><td>証明済み：熱方程式の計算法とセンサーによるナッジングは、述べた条件のもとで最大の数値計算の誤差を増やさない。波動方程式の計算法は、無限に広い一様な格子でクーラン数 ≤ 1/√2 のとき安定（有限の格子では数値的に確認：値を固定した壁で 0.70765）。理想化のもとで導出：従来型と学習型を混ぜたときの上限。未解決：混ぜたときの予測を、シミュレーターと実機で確かめること</td><td><span class="tag sim">理論 + シミュレーター</span></td></tr>
       <tr><td>どの部屋のツインの中でもロボットを訓練すること。家具が動くのに追従するツイン。予測をビットを変えずに中央のコンピューターに渡すこと</td><td>未踏の最終報告に向けて進めている</td><td><span class="tag next">次</span></td></tr>
     </table></div>
@@ -263,7 +264,7 @@ footer{border-top:1px solid var(--line);margin-top:72px;padding-top:20px;padding
       <div class="card"><h3>このプロジェクトが研究すること</h3><p>個々の要素には、どれも先行研究があります。PENA が研究するのは、それらを数値的な保証つきで、多数の実機の上で組み合わせることです。</p></div>
     </div>
   </section>
-  <p class="cap" id="ja-base">この日本語版は英語版（<a href="../">physical-edge-native.github.io</a>、2026-12-13、commit 4977084）に基づきます。内容が異なる場合は英語版が正しい内容です。翻訳は AI アシスタントが作成しました。</p>
+  <p class="cap" id="ja-base">この日本語版は英語版（<a href="../">physical-edge-native.github.io</a>、2026-12-13、commit 1572777）に基づきます。内容が異なる場合は英語版が正しい内容です。翻訳は AI アシスタントが作成しました。</p>
 </main>
 <footer>Physical-Edge Native · IPA 未踏 IT 人材発掘・育成事業（2026年度）の支援を受けています · サイトの内容は MIT OR Apache-2.0 · コードは各リポジトリのライセンス · Dyne の引用は DOI <a href="https://doi.org/10.5281/zenodo.24241009">10.5281/zenodo.24241009</a></footer>
 </body>
