@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://physical-edge-native.github.io/sitemap.xml
