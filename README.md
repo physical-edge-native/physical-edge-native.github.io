@@ -12,6 +12,9 @@ Japanese page names the English commit it is based on, in `<meta name="pena-en-b
 and a language switch, that their structure matches, and whether the English page changed since the base commit
 (`--strict` makes that an error). It needs only Python 3 and git.
 
+`python3 tools/check_site.py` checks that every page in `sitemap.xml` exists and that `robots.txt` names the sitemap.
+Both checks run in CI (`.github/workflows/check.yml`) on every pull request and on `main`.
+
 ## License
 
 Licensed under either of

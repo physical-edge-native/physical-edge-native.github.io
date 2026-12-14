@@ -1,0 +1,20 @@
+# Checks the static site. No secrets, no deployment (GitHub Pages serves main as before).
+# Written by an AI assistant.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # check_ja.py looks up the English base commit
+      - name: Japanese pages
+        run: python3 tools/check_ja.py
+      - name: sitemap.xml and robots.txt
+        run: python3 tools/check_site.py
