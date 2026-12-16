@@ -122,6 +122,9 @@ def check(strict: bool) -> int:
         elif git("cat-file", "-e", f"{base}^{{commit}}").returncode != 0:
             errors.append(f"{ja_rel}: pena-en-base {base} is not a commit in this repository")
         else:
+            if git("merge-base", "--is-ancestor", base, "HEAD").returncode != 0:
+                print(f"  WARNING {ja_rel}: pena-en-base {base} is not in the history of HEAD "
+                      "(for example after a squash merge); point it to a commit on main")
             if base not in "".join(ja.text):
                 errors.append(f"{ja_rel}: the visible base-version line does not name commit {base}")
             diff = git("diff", "--stat", base, "HEAD", "--", rel.as_posix()).stdout.strip()
